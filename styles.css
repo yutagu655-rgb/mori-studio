@@ -1,0 +1,607 @@
+:root {
+  --ink: #1c1c1a;
+  --paper: #f3f0e8;
+  --accent: #ee5a35;
+  --line: rgba(28, 28, 26, 0.18);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "DM Sans", "Noto Sans JP", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.grain {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  pointer-events: none;
+  opacity: 0.025;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.7'/%3E%3C/svg%3E");
+}
+
+.access-gate {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: rgba(243, 240, 232, 0.96);
+  backdrop-filter: blur(12px);
+}
+
+.access-gate.hidden {
+  display: none;
+}
+
+.access-card {
+  width: min(420px, 100%);
+  border-top: 1px solid var(--ink);
+  padding-top: 24px;
+}
+
+.access-card h2 {
+  margin: 44px 0 28px;
+  font-family: "Shippori Mincho", serif;
+  font-size: clamp(38px, 8vw, 56px);
+  font-weight: 500;
+  letter-spacing: -0.05em;
+}
+
+.access-card label {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.access-card input {
+  width: 100%;
+  border: 0;
+  border-bottom: 1px solid var(--ink);
+  border-radius: 0;
+  padding: 12px 0;
+  background: transparent;
+  color: var(--ink);
+  font: 500 24px "DM Sans", "Noto Sans JP", sans-serif;
+  outline: none;
+}
+
+.access-card input:focus {
+  border-bottom-width: 2px;
+}
+
+.access-card button {
+  width: 100%;
+  margin-top: 24px;
+  border: 1px solid var(--ink);
+  padding: 16px 18px;
+  display: flex;
+  justify-content: space-between;
+  background: var(--ink);
+  color: var(--paper);
+  font: 500 14px "DM Sans", "Noto Sans JP", sans-serif;
+  cursor: pointer;
+}
+
+.access-error {
+  min-height: 20px;
+  margin: 10px 0 0;
+  color: #b52d20;
+  font-size: 12px;
+}
+
+.header {
+  height: 92px;
+  padding: 0 4.5vw;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  border-bottom: 1px solid var(--line);
+}
+
+.brand {
+  font-size: 28px;
+  font-weight: 600;
+  letter-spacing: -0.05em;
+  width: fit-content;
+}
+
+.brand span {
+  font-size: 9px;
+  vertical-align: top;
+  margin-left: 3px;
+}
+
+.nav {
+  display: flex;
+  gap: 38px;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.nav a {
+  position: relative;
+}
+
+.nav a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 100%;
+  bottom: -5px;
+  height: 1px;
+  background: currentColor;
+  transition: right 0.25s ease;
+}
+
+.nav a:hover::after {
+  right: 0;
+}
+
+.menu-button {
+  justify-self: end;
+  display: none;
+  width: 42px;
+  height: 42px;
+  border: 0;
+  background: transparent;
+  padding: 12px 8px;
+}
+
+.menu-button span {
+  display: block;
+  height: 1px;
+  margin: 6px 0;
+  background: var(--ink);
+}
+
+.hero {
+  min-height: calc(100vh - 92px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 9vh 4.5vw 5vh;
+}
+
+.eyebrow,
+.section-label,
+.meta-index {
+  font-size: 11px;
+  line-height: 1;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  font-weight: 600;
+}
+
+.hero h1 {
+  margin: 5vh 0 0;
+  font-family: "Shippori Mincho", serif;
+  font-size: clamp(64px, 8.4vw, 138px);
+  line-height: 0.98;
+  letter-spacing: -0.065em;
+  font-weight: 500;
+}
+
+.hero h1 em {
+  color: var(--accent);
+  font-style: normal;
+  margin-left: 14%;
+}
+
+.hero-footer {
+  display: grid;
+  grid-template-columns: 1fr 160px;
+  align-items: end;
+  border-top: 1px solid var(--line);
+  padding-top: 24px;
+}
+
+.hero-footer > p {
+  max-width: 500px;
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.9;
+}
+
+.circle-link {
+  width: 112px;
+  height: 112px;
+  border: 1px solid var(--ink);
+  border-radius: 50%;
+  justify-self: end;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  font-size: 11px;
+  transition: 0.3s ease;
+}
+
+.circle-link svg,
+.contact-link svg {
+  width: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  transition: transform 0.3s ease;
+}
+
+.circle-link:hover {
+  background: var(--ink);
+  color: var(--paper);
+  transform: rotate(-5deg);
+}
+
+.circle-link:hover svg,
+.contact-link:hover svg {
+  transform: translateX(7px);
+}
+
+.feature {
+  padding: 0 4.5vw 12vh;
+}
+
+.feature-card {
+  margin: 0;
+}
+
+.feature-image {
+  position: relative;
+  height: min(68vw, 760px);
+  overflow: hidden;
+  background: #b9b38a;
+}
+
+.sun {
+  position: absolute;
+  width: 29%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #ed5a35;
+  left: 58%;
+  top: 12%;
+}
+
+.mountain {
+  position: absolute;
+  width: 100%;
+  height: 55%;
+  bottom: -22%;
+  left: 0;
+  clip-path: polygon(0 100%, 0 70%, 16% 49%, 31% 68%, 47% 22%, 61% 58%, 77% 30%, 100% 66%, 100% 100%);
+}
+
+.mountain-one {
+  background: #66674c;
+  opacity: 0.92;
+  transform: translateX(-8%);
+}
+
+.mountain-two {
+  background: #2e3a31;
+  bottom: -32%;
+  transform: translateX(12%);
+  opacity: 0.88;
+}
+
+.paper-label {
+  position: absolute;
+  width: 210px;
+  height: 270px;
+  left: 11%;
+  bottom: 10%;
+  background: #eee8d9;
+  transform: rotate(-6deg);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 18px 60px rgba(30, 30, 20, 0.18);
+  font-family: "Shippori Mincho", serif;
+}
+
+.paper-label span:first-child {
+  font-family: "DM Sans", sans-serif;
+  font-size: 38px;
+  letter-spacing: -0.05em;
+  font-weight: 600;
+}
+
+.paper-label span:last-child {
+  margin-top: 8px;
+  font-size: 13px;
+  writing-mode: vertical-rl;
+  height: 90px;
+}
+
+.feature-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  padding-top: 18px;
+}
+
+.feature-meta h2 {
+  margin: 8px 0 0;
+  font-family: "Shippori Mincho", serif;
+  font-size: clamp(28px, 3vw, 46px);
+  font-weight: 500;
+  letter-spacing: -0.04em;
+}
+
+.feature-meta > p {
+  margin: 0 0 5px;
+  font-size: 12px;
+}
+
+.about,
+.selected,
+.contact {
+  border-top: 1px solid var(--line);
+  margin: 0 4.5vw;
+}
+
+.about {
+  padding: 12vh 0;
+}
+
+.about-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 8vw;
+  margin-top: 9vh;
+}
+
+.about-grid h2 {
+  margin: 0;
+  font-family: "Shippori Mincho", serif;
+  font-size: clamp(52px, 7vw, 112px);
+  line-height: 1.08;
+  letter-spacing: -0.06em;
+  font-weight: 500;
+}
+
+.about-copy {
+  align-self: end;
+  padding-bottom: 8px;
+}
+
+.about-copy p {
+  margin: 0 0 50px;
+  line-height: 2;
+  font-size: 15px;
+}
+
+.about-copy a {
+  display: flex;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--ink);
+  padding-bottom: 12px;
+  font-size: 13px;
+}
+
+.selected {
+  padding: 10vh 0;
+}
+
+.section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 7vh;
+}
+
+.section-heading h2 {
+  margin: 0;
+  font-family: "Shippori Mincho", serif;
+  font-size: clamp(38px, 5vw, 72px);
+  font-weight: 500;
+  letter-spacing: -0.05em;
+}
+
+.project-row {
+  min-height: 130px;
+  display: grid;
+  grid-template-columns: 70px 1fr 240px 30px;
+  align-items: center;
+  border-top: 1px solid var(--line);
+  transition: padding 0.25s ease, background 0.25s ease;
+}
+
+.project-row:last-child {
+  border-bottom: 1px solid var(--line);
+}
+
+.project-row:hover {
+  padding: 0 18px;
+  background: #ebe6da;
+}
+
+.project-no,
+.project-row p {
+  font-size: 12px;
+}
+
+.project-row h3 {
+  margin: 0;
+  font-family: "Shippori Mincho", serif;
+  font-size: clamp(28px, 3.2vw, 52px);
+  font-weight: 500;
+  letter-spacing: -0.04em;
+}
+
+.project-arrow {
+  font-size: 20px;
+  justify-self: end;
+}
+
+.contact {
+  margin-bottom: 5vh;
+  padding: 10vh 0 12vh;
+}
+
+.contact-link {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 7vh;
+  font-family: "Shippori Mincho", serif;
+  font-size: clamp(44px, 7vw, 108px);
+  letter-spacing: -0.06em;
+  line-height: 1.05;
+}
+
+.contact-link svg {
+  flex: 0 0 auto;
+  width: clamp(34px, 5vw, 72px);
+  height: clamp(34px, 5vw, 72px);
+  margin-left: 30px;
+}
+
+.footer {
+  min-height: 130px;
+  margin: 0 4.5vw;
+  border-top: 1px solid var(--line);
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  align-items: center;
+  font-size: 11px;
+}
+
+.footer p {
+  text-align: center;
+}
+
+.social {
+  justify-self: end;
+  display: flex;
+  gap: 24px;
+}
+
+.reveal {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (max-width: 760px) {
+  .header {
+    height: 72px;
+    grid-template-columns: 1fr auto;
+  }
+
+  .nav {
+    position: fixed;
+    inset: 72px 0 auto;
+    z-index: 10;
+    display: none;
+    background: var(--paper);
+    padding: 24px 4.5vw 30px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .nav.open {
+    display: flex;
+  }
+
+  .menu-button {
+    display: block;
+  }
+
+  .hero {
+    min-height: calc(100svh - 72px);
+    padding-top: 10vh;
+  }
+
+  .hero h1 {
+    font-size: clamp(48px, 14vw, 68px);
+  }
+
+  .hero h1 em {
+    margin-left: 0;
+  }
+
+  .hero-footer {
+    grid-template-columns: 1fr 100px;
+  }
+
+  .hero-footer > p {
+    max-width: 260px;
+    font-size: 13px;
+  }
+
+  .circle-link {
+    width: 88px;
+    height: 88px;
+  }
+
+  .feature-image {
+    height: 110vw;
+  }
+
+  .paper-label {
+    width: 145px;
+    height: 190px;
+  }
+
+  .paper-label span:first-child {
+    font-size: 28px;
+  }
+
+  .feature-meta > p {
+    display: none;
+  }
+
+  .about-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .about-copy {
+    max-width: 460px;
+  }
+
+  .project-row {
+    grid-template-columns: 40px 1fr 24px;
+    min-height: 100px;
+  }
+
+  .project-row p {
+    display: none;
+  }
+
+  .contact-link {
+    align-items: flex-end;
+  }
+
+  .footer {
+    grid-template-columns: 1fr auto;
+  }
+
+  .footer p {
+    display: none;
+  }
+}
