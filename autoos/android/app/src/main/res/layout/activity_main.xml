@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/autoos_background"
+    android:orientation="vertical"
+    android:padding="24dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="@string/greeting"
+            android:textColor="@color/autoos_text"
+            android:textSize="28sp" />
+
+        <TextView
+            android:id="@+id/clock"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textColor="@color/autoos_accent"
+            android:textSize="22sp" />
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/status_message"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:text="@string/prototype_status"
+        android:textColor="@color/autoos_muted"
+        android:textSize="12sp" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_marginTop="20dp"
+        android:layout_weight="1"
+        android:orientation="horizontal">
+
+        <LinearLayout
+            android:id="@+id/card_navigation"
+            style="@style/AUTOOS.Card"
+            android:layout_width="0dp"
+            android:layout_weight="1.4"
+            android:orientation="vertical">
+            <TextView
+                style="@style/AUTOOS.CardLabel"
+                android:text="@string/navigation" />
+            <TextView
+                style="@style/AUTOOS.CardTitle"
+                android:text="@string/destination" />
+            <TextView
+                style="@style/AUTOOS.CardDetail"
+                android:text="@string/navigation_detail" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/card_music"
+            style="@style/AUTOOS.Card"
+            android:layout_width="0dp"
+            android:layout_weight="1"
+            android:orientation="vertical">
+            <TextView
+                style="@style/AUTOOS.CardLabel"
+                android:text="@string/music" />
+            <TextView
+                style="@style/AUTOOS.CardTitle"
+                android:text="@string/track" />
+            <TextView
+                style="@style/AUTOOS.CardDetail"
+                android:text="@string/artist" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <LinearLayout
+                android:id="@+id/card_vehicle"
+                style="@style/AUTOOS.Card"
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1"
+                android:orientation="vertical">
+                <TextView
+                    style="@style/AUTOOS.CardLabel"
+                    android:text="@string/vehicle" />
+                <TextView
+                    style="@style/AUTOOS.CardTitle"
+                    android:text="@string/battery" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/card_assistant"
+                style="@style/AUTOOS.Card"
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1"
+                android:orientation="vertical">
+                <TextView
+                    style="@style/AUTOOS.CardLabel"
+                    android:text="@string/assistant" />
+                <TextView
+                    style="@style/AUTOOS.CardTitle"
+                    android:text="@string/assistant_prompt" />
+            </LinearLayout>
+        </LinearLayout>
+    </LinearLayout>
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:text="@string/safety_note"
+        android:textColor="@color/autoos_muted"
+        android:textSize="11sp" />
+</LinearLayout>

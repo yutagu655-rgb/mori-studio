@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="autoos_background">#111512</color>
+    <color name="autoos_panel">#1B211D</color>
+    <color name="autoos_text">#EEF0E9</color>
+    <color name="autoos_muted">#89938B</color>
+    <color name="autoos_accent">#C4F06B</color>
+</resources>

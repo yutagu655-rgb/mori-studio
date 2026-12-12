@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">AUTOOS</string>
+    <string name="greeting">おはよう、Yulloo</string>
+    <string name="prototype_status">AUTOOS コンセプトランチャー</string>
+    <string name="navigation">ナビゲーション</string>
+    <string name="destination">富士山エリアへ</string>
+    <string name="navigation_detail">デモルート · 12分</string>
+    <string name="music">ミュージック</string>
+    <string name="track">Coastline</string>
+    <string name="artist">Haru &amp; The Waves</string>
+    <string name="vehicle">車両</string>
+    <string name="battery">バッテリー 82%</string>
+    <string name="assistant">AUTOOS AI</string>
+    <string name="assistant_prompt">話しかける</string>
+    <string name="action_unavailable">この操作を開けるアプリがありません</string>
+    <string name="safety_note">コンセプト画面 · 実車制御は行いません</string>
+</resources>

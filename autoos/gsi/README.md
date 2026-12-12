@@ -53,6 +53,7 @@ must be checked before installation.
 ## Next native-OS milestones
 
 1. Build and boot the generic image in a supported test environment.
-2. Add AUTOOS system UI, launcher, and product branding on top of AOSP.
+2. Integrate the native AUTOOS launcher in `../android` as the default
+   Home experience.
 3. Validate compatibility with a specific Treble-capable device before any
    real-device installation.
